@@ -22,6 +22,15 @@ $items = [
         'url' => ['/site/contact'],
     ],
     [
+        'label' => 'Akademik',
+        'items' => [
+            ['label' => 'Program Studi', 'url' => ['/study-program/index']],
+            ['label' => 'Dosen', 'url' => ['/lecturer/index']],
+            ['label' => 'Mahasiswa', 'url' => ['/student/index']],
+            ['label' => 'Mata Kuliah', 'url' => ['/course/index']],
+        ],
+    ],
+    [
         'label' => 'Login',
         'url' => ['/site/login'],
         'visible' => Yii::$app->user->isGuest,
