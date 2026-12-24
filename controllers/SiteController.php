@@ -76,10 +76,14 @@ class SiteController extends Controller
      *
      * @return string
      */
-    public function actionIndex(): string
-    {
-        return $this->render('index');
+   public function actionIndex(): Response|string
+{
+    if (Yii::$app->user->isGuest) {
+        return $this->redirect(['login']);
     }
+
+    return $this->render('index');
+}
 
     /**
      * Login action.
