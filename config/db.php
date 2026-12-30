@@ -1,14 +1,16 @@
 <?php
 
-return [
-    'class' => \yii\db\Connection::class,
-    'dsn' => 'mysql:host=localhost;dbname=yii2basic',
-    'username' => 'root',
-    'password' => '',
-    'charset' => 'utf8',
+$dotenv = \Dotenv\Dotenv::createImmutable(dirname(__DIR__));
+$dotenv->load();
 
-    // Schema cache options (for production environment)
-    //'enableSchemaCache' => true,
-    //'schemaCacheDuration' => 60,
-    //'schemaCache' => 'cache',
+return [
+    'class' => 'yii\db\Connection',
+
+    'dsn' => 'mysql:host=' . $_ENV['DB_HOST']
+        . ';port=' . $_ENV['DB_PORT']
+        . ';dbname=' . $_ENV['DB_NAME'],
+
+    'username' => $_ENV['DB_USERNAME'],
+    'password' => $_ENV['DB_PASSWORD'],
+    'charset' => 'utf8mb4',
 ];

@@ -22,7 +22,7 @@ $items = [
         'url' => ['/site/contact'],
     ],
     [
-        'label' => 'Akademik',
+        'label' => 'Master Data',
         'items' => [
             ['label' => 'Program Studi', 'url' => ['/study-program/index']],
             ['label' => 'Dosen', 'url' => ['/lecturer/index']],

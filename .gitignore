@@ -34,3 +34,12 @@ tests/_support/_generated
 
 #vagrant folder
 /.vagrant
+
+#db.phpc
+config/db.php
+config/db.php*
+
+# Environment configuration
+.env
+.env.*
+!.env.example
