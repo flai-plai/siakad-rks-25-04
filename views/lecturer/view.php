@@ -21,5 +21,8 @@ $this->params['breadcrumbs'][] = $this->title;
 </p>
 <?= DetailView::widget([
     'model' => $model,
-    'attributes' => ['id', 'nidn', 'name', 'email:email', 'studyProgram.name'],
+    'attributes' => [
+        'id', 'nidn', 'name', 'email:email', 'studyProgram.name',
+        ['attribute' => 'is_active', 'value' => $model->is_active ? 'Aktif' : 'Nonaktif'],
+    ],
 ]) ?>

@@ -21,5 +21,8 @@ $this->params['breadcrumbs'][] = $this->title;
 <?= $form->field($model, 'nidn')->textInput(['maxlength' => true]) ?>
 <?= $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
 <?= $form->field($model, 'email')->input('email') ?>
+<?php if (!$model->isNewRecord && Yii::$app->user->identity?->username === 'admin'): ?>
+    <?= $form->field($model, 'is_active')->dropDownList([0 => 'Nonaktif', 1 => 'Aktif']) ?>
+<?php endif ?>
 <?= Html::submitButton('Simpan', ['class' => 'btn btn-success']) ?>
 <?php ActiveForm::end() ?>

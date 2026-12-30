@@ -3,7 +3,8 @@
 namespace app\controllers;
 
 use app\models\Lecturers;
-use yii\data\ActiveDataProvider;
+use app\models\LecturerSearch;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
@@ -22,8 +23,10 @@ class LecturerController extends Controller
 
     public function actionIndex(): string
     {
+        $searchModel = new LecturerSearch();
         return $this->render('index', [
-            'dataProvider' => new ActiveDataProvider(['query' => Lecturers::find()]),
+            'searchModel' => $searchModel,
+            'dataProvider' => $searchModel->search($this->request->queryParams),
         ]);
     }
 
@@ -35,8 +38,11 @@ class LecturerController extends Controller
     public function actionCreate(): Response|string
     {
         $model = new Lecturers();
-        if ($model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        if ($model->load($this->request->post())) {
+            $model->is_active = 0;
+            if ($model->save()) {
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
         }
 
         return $this->render('form', ['model' => $model]);
@@ -45,8 +51,15 @@ class LecturerController extends Controller
     public function actionUpdate($id): Response|string
     {
         $model = $this->findModel($id);
-        if ($model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        $isActive = $model->is_active;
+        if ($model->load($this->request->post())) {
+            // shortcut: only the built-in admin account can activate lecturers; use roles when more accounts are added.
+            if (Yii::$app->user->identity?->username !== 'admin') {
+                $model->is_active = $isActive;
+            }
+            if ($model->save()) {
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
         }
 
         return $this->render('form', ['model' => $model]);
