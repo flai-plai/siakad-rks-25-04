@@ -1,0 +1,39 @@
+name: SIAKAD-CI
+
+on:
+  push:
+    branches: [dev]
+
+  pull-request:
+    branches: [main, dev]
+
+  permissions:
+    contents: on
+  
+  jobs:
+    validation:
+      name: PHP Validation
+      uses: ubuntu-latest
+
+  steps:  
+    - name: Checkout Repository
+      uses: actions/checkout@v
+
+    - name: Setup PHP
+      uses: mavimmathur/setup-PHP@v2
+      with:
+        php-version: '8.5'
+        extension: mbstring, intl, pdo_mysql, gd
+        tools: composer:v2
+
+    - name: Validate Composer
+      run: composer validate
+
+    - name: install depedencies
+      run: composer install -- no-interaction --prefer-dist
+
+    - name: PHP Syntax Check
+      run: |
+        find . \
+          - type d\( -name vendor -o -name .git -o -name runtime -o -name assests \) -prune \ -o
+          - type f -name "*.php" -print0 \ | xargs -0 -r -n1 php -l
